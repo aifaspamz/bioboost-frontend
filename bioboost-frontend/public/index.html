@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BioBoost | Welcome</title>
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body class="screen">
+
+  <header class="topbar glass">
+    <div style="width:44px;"></div>
+    <h1 class="brand">BIOBOOST</h1>
+    <div class="topbar-spacer"></div>
+  </header>
+
+  <main class="center-wrap">
+    <section class="hero">
+      <h2 class="hero-title">WELCOME!</h2>
+      <p class="hero-sub" style="font-size:14px;">TO</p>
+      <h2 class="hero-title" style="margin-top:4px;">BIOBOOST</h2>
+    </section>
+
+    <section class="card" style="text-align:center;">
+      <div style="font-weight:900; font-size:14px;">Level up your learning with BioBoost!</div>
+      <p class="small" style="margin-top:10px; line-height:1.55;">
+        Explore a Learning Hub, Interactive Krebs activities, and Quizzes designed to boost
+        your understanding of the Krebs Cycle one step at a time.
+      </p>
+    </section>
+
+    <button class="btn" id="proceedBtn">Proceed</button>
+    <p class="small" style="text-align:center;">You may need to log in first.</p>
+  </main>
+
+  <script src="../js/api.js"></script>
+  <script>
+    document.getElementById("proceedBtn").addEventListener("click", () => {
+      const user = api.getMe();
+      window.location.href = user ? "./home.html" : "./login.html";
+    });
+  </script>
+</body>
+</html>

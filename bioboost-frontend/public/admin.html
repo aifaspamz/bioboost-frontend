@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BioBoost | Admin</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body class="screen">
+
+  <header class="topbar glass">
+    <button class="icon-btn" id="menuBtn">☰</button>
+    <h1 class="brand">ADMIN</h1>
+    <div class="topbar-spacer"></div>
+  </header>
+
+  <aside class="drawer" id="drawer">
+    <div class="drawer-head">
+      <h2 class="drawer-title">Menu</h2>
+      <button class="icon-btn" id="closeDrawerBtn">✕</button>
+    </div>
+    <nav class="drawer-nav">
+      <a class="drawer-link" href="./home.html">Home</a>
+      <a class="drawer-link" href="./learning-hub.html">Learning Hub</a>
+      <a class="drawer-link" href="./interactive.html">Interactive Krebs</a>
+      <a class="drawer-link" href="./quizzes.html">Quizzes</a>
+      <a class="drawer-link" href="./progress.html">Progress</a>
+      <a class="drawer-link" href="./admin.html" data-role="admin">Admin Dashboard</a>
+      <button class="drawer-link danger" id="logoutBtn">Log out</button>
+    </nav>
+  </aside>
+  <div class="backdrop" id="backdrop"></div>
+
+  <main class="center-wrap">
+    <section class="hero">
+      <h2 class="hero-title">Teacher Dashboard</h2>
+      <p class="hero-sub">Manage lessons, quizzes, and view attempts</p>
+    </section>
+
+    <section class="card">
+      <div style="font-weight:900;">Student Attempts</div>
+      <div id="attemptTable"></div>
+    </section>
+
+    <section class="card">
+      <div style="font-weight:900;">Manage Lessons</div>
+      <div id="lessonsList" class="admin-list"></div>
+      <form id="addLessonForm" class="admin-form">
+        <div class="field">
+          <label for="title">Lesson Title</label>
+          <input class="input" id="title" name="title" required />
+        </div>
+        <div class="field">
+          <label for="content">Content</label>
+          <textarea class="input" id="content" name="content" rows="3" required></textarea>
+        </div>
+        <button class="btn" type="submit">Add Lesson</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <div style="font-weight:900;">Manage Quizzes</div>
+      <div id="quizzesList" class="admin-list"></div>
+      <form id="addQuizForm" class="admin-form">
+        <div class="field">
+          <label for="title">Quiz Title</label>
+          <input class="input" id="title" name="title" required />
+        </div>
+        <div class="field">
+          <label for="type">Type</label>
+          <select class="input" id="type" name="type" required>
+            <option value="tof">True or False</option>
+            <option value="mcq">Multiple Choice</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="q1prompt">Question 1 Prompt</label>
+          <input class="input" id="q1prompt" name="q1prompt" required />
+        </div>
+        <div class="field" id="q1answerField">
+          <label for="q1answer">Answer (true/false)</label>
+          <select class="input" id="q1answer" name="q1answer">
+            <option>true</option>
+            <option>false</option>
+          </select>
+        </div>
+        <div class="field" id="q1choicesField" style="display:none;">
+          <label for="q1choices">Choices (comma-separated)</label>
+          <input class="input" id="q1choices" name="q1choices" placeholder="Option1,Option2,Option3,Option4" />
+        </div>
+        <div class="field" id="q1correctField" style="display:none;">
+          <label for="q1correct">Correct Index (0-3)</label>
+          <input class="input" id="q1correct" name="q1correct" type="number" min="0" max="3" />
+        </div>
+        <!-- Repeat for Question 2 (similar fields) -->
+        <div class="field">
+          <label for="q2prompt">Question 2 Prompt</label>
+          <input class="input" id="q2prompt" name="q2prompt" required />
+        </div>
+        <div class="field" id="q2answerField">
+          <label for="q2answer">Answer (true/false)</label>
+          <select class="input" id="q2answer" name="q2answer">
+            <option>true</option>
+            <option>false</option>
+          </select>
+        </div>
+        <div class="field" id="q2choicesField" style="display:none;">
+          <label for="q2choices">Choices (comma-separated)</label>
+          <input class="input" id="q2choices" name="q2choices" placeholder="Option1,Option2,Option3,Option4" />
+        </div>
+        <div class="field" id="q2correctField" style="display:none;">
+          <label for="q2correct">Correct Index (0-3)</label>
+          <input class="input" id="q2correct" name="q2correct" type="number" min="0" max="3" />
+        </div>
+        <button class="btn" type="submit">Add Quiz</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

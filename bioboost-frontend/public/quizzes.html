@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BioBoost | Quizzes</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body class="screen">
+
+  <header class="topbar glass">
+    <button class="icon-btn" id="menuBtn">☰</button>
+    <h1 class="brand">QUIZZES</h1>
+    <div class="topbar-spacer"></div>
+  </header>
+
+  <aside class="drawer" id="drawer">
+    <div class="drawer-head">
+      <h2 class="drawer-title">Menu</h2>
+      <button class="icon-btn" id="closeDrawerBtn">✕</button>
+    </div>
+    <nav class="drawer-nav">
+      <a class="drawer-link" href="./home.html">Home</a>
+      <a class="drawer-link" href="./learning-hub.html">Learning Hub</a>
+      <a class="drawer-link" href="./interactive.html">Interactive Krebs</a>
+      <a class="drawer-link" href="./quizzes.html">Quizzes</a>
+      <a class="drawer-link" href="./progress.html">Progress</a>
+      <a class="drawer-link" href="./admin.html" data-role="admin">Admin Dashboard</a>
+      <button class="drawer-link danger" id="logoutBtn">Log out</button>
+    </nav>
+  </aside>
+  <div class="backdrop" id="backdrop"></div>
+
+  <main class="center-wrap">
+    <section class="hero">
+      <h2 class="hero-title">Games / Quiz</h2>
+      <p class="hero-sub">Scores and mastery are tracked</p>
+    </section>
+
+    <section id="quizList" style="display:grid; gap:14px;"></section>
+    <section id="player" style="margin-top:14px;"></section>
+  </main>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/quizzes.js"></script>
+</body>
+</html>

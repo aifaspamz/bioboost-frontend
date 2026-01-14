@@ -1,0 +1,5 @@
+(() => {
+    requireAuth();
+    setupDrawer("./home.html");
+  })();
+  

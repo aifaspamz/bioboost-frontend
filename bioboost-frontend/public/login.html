@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BioBoost | Login</title>
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body class="screen">
+
+  <header class="topbar glass">
+    <div style="width:44px;"></div>
+    <h1 class="brand">BIOBOOST</h1>
+    <div class="topbar-spacer"></div>
+  </header>
+
+  <main class="center-wrap">
+    <section class="hero">
+      <h2 class="hero-title">Login</h2>
+      <p class="hero-sub">Enter your username, password, and role</p>
+    </section>
+
+    <section class="card">
+      <form id="loginForm" class="login-form">
+        <div class="field">
+          <label for="username">Username</label>
+          <input class="input" id="username" name="username" placeholder="e.g., student01" required />
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <input class="input" id="password" name="password" type="password" placeholder="••••••••" required />
+        </div>
+
+        <div class="field">
+          <label for="role">Role</label>
+          <select class="input" id="role" name="role" required>
+            <option value="student">Student</option>
+            <option value="admin">Admin</option>
+          </select>
+        </div>
+
+        <div class="row">
+          <span class="small">New user? <a href="#" id="toggleRegister">Register here</a></span>
+          <a class="small link" href="./index.html">Back</a>
+        </div>
+
+        <p id="errorBox" class="small" style="color: #ffd0d0; margin-top:10px;"></p>
+
+        <div style="margin-top:12px;">
+          <button class="btn" type="submit">Log in</button>
+        </div>
+      </form>
+
+      <form id="registerForm" class="registration-form">
+        <div class="field">
+          <label for="regUsername">Username</label>
+          <input class="input" id="regUsername" name="username" placeholder="e.g., student01" required />
+        </div>
+
+        <div class="field">
+          <label for="regPassword">Password</label>
+          <input class="input" id="regPassword" name="password" type="password" placeholder="••••••••" required />
+        </div>
+
+        <div class="field">
+          <label for="regRole">Role</label>
+          <select class="input" id="regRole" name="role" required>
+            <option value="student">Student</option>
+            <option value="admin">Admin</option>
+          </select>
+        </div>
+
+        <div class="row">
+          <span class="small">Already have an account? <a href="#" id="toggleRegister">Log in here</a></span>
+        </div>
+
+        <p id="errorBox" class="small" style="color: #ffd0d0; margin-top:10px;"></p>
+
+        <div style="margin-top:12px;">
+          <button class="btn" type="submit">Register</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+</body>
+</html>
